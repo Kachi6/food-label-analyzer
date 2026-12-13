@@ -1,119 +1,188 @@
-# Food Label Analyzer
+# NutriLens - AI-Powered Food Label Analyzer
 
-A beginner-friendly Python application that retrieves food
-product information, analyzes nutrition, detects possible
-allergens and provides AI-powered food label explanations.
+NutriLens is a Python-based application that helps users understand food labels, nutritional information, and ingredients.
 
-## Technologies
+The application retrieves real product information from Open Food Facts and uses Google Gemini AI to provide simplified nutritional explanations, healthier alternatives, and recipe suggestions.
+
+## Features
+
+- Search food products by name or barcode.
+- View ingredients and nutritional information.
+- Classify calories, sugar, fat, and salt.
+- Display reported allergens.
+- Generate AI-powered nutritional explanations.
+- Suggest healthier alternatives and recipes.
+- Save products to a persistent JSON food log.
+- Handle invalid inputs, missing data, and API failures.
+
+## Technologies Used
 
 - Python
 - Streamlit
-- Open Food Facts API
-- Gemini API
 - Requests
 - JSON
 - Regular Expressions
-- Object-Oriented Programming
+- Python-dotenv
+- Open Food Facts API
+- Google Gemini API
 
-## Team Responsibilities
+## Project Structure
 
-- Member 1: app.py and food_log.py
-- Member 2: food_api.py
-- Member 3: nutrition.py
-- Member 4: ai_service.py
+    food-label-analyzer/
+    ├── .streamlit/
+    │   └── config.toml
+    ├── app.py
+    ├── food_api.py
+    ├── nutrition.py
+    ├── ai_service.py
+    ├── food_log.py
+    ├── food_log.json
+    ├── requirements.txt
+    ├── .env.example
+    ├── .gitignore
+    └── README.md
 
-## Shared Product Data Format
+The local .env and food_log.json files are excluded
+from version control.
 
-All modules must use a dictionary with these keys:
+## Module Responsibilities
 
-- name
-- barcode
-- brand
-- image_url
-- ingredients
-- allergens
-- nutrition
-- nutrition_basis
+| Module        | Responsibility                                    |
+| ------------- | ------------------------------------------------- |
+| app.py        | User interface and application integration        |
+| food_api.py   | Product retrieval and barcode validation          |
+| nutrition.py  | Nutritional classification and reported allergens |
+| ai_service.py | AI explanations and recommendations               |
+| food_log.py   | JSON file storage and retrieval                   |
 
-The nutrition dictionary contains:
+## Installation
 
-- calories (kcal)
-- sugar (g)
-- fat (g)
-- salt (g)
-- protein (g)
-- carbohydrates (g)
+Python 3.13 was used during development.
 
-Nutrition values must use the stated nutrition_basis.
-Do not mix per-serving and per-100g or per-100ml values.
+Clone the repository:
 
-Missing values must be represented by None.
-Missing allergen information does not mean allergen-free.
-Barcodes must be stored as strings.
+    git clone https://github.com/Kachi6/food-label-analyzer.git
 
-## Module Interfaces
+Access to the private repository is required.
 
-### food_api.py
+Navigate into the project directory:
 
-Class: FoodProduct
+    cd food-label-analyzer
 
-- to_dict(): returns the product dictionary.
+Create a virtual environment:
 
-Class: OpenFoodFactsClient
+    python -m venv venv
 
-- search_by_name(name): returns a list of product dictionaries.
-- search_by_barcode(barcode): returns a product dictionary
-  or None if no product is found.
+Activate the virtual environment on Windows CMD:
 
-### nutrition.py
+    venv\Scripts\activate
 
-Class: NutritionAnalyzer
+Install dependencies:
 
-- analyze(product): returns a dictionary containing
-  calories, sugar, fat and salt assessments.
-- detect_allergens(product): returns a list of reported
-  allergens or None if information is unavailable.
+    python -m pip install -r requirements.txt
 
-### ai_service.py
+## API Configuration
 
-Class: MealSuggestionGenerator
+Create a Gemini API key at:
 
-- generate_suggestions(product, analysis): returns a
-  dictionary containing:
-  - explanation: string
-  - alternatives: list of strings
-  - recipes: list of strings
+https://aistudio.google.com/apikey
 
-### food_log.py
+Copy the environment template:
 
-Class: FoodLog
+    copy .env.example .env
 
-- save_product(product): saves a product to the JSON file.
-- load_products(): returns a list of saved products.
+Open .env and replace the placeholder with your
+actual Gemini API key.
 
-### app.py
+Never share or commit your API key.
 
-The main Streamlit application that connects all modules.
-
-## Development Rules
-
-- Keep code simple and beginner-friendly.
-- Use the agreed class and method names.
-- Handle exceptions appropriately.
-- Never hardcode API keys.
-- Test each module before submission.
-- Do not invent missing nutritional or allergen information.
+The tested Gemini model is gemini-3.1-flash-lite.
 
 ## Running the Application
 
-pip install -r requirements.txt
+    python -m streamlit run app.py
 
-python -m streamlit run app.py
+Open the following address in your browser:
 
-## Deadlines
+http://localhost:8501
 
-- December 10: Individual module completion.
-- December 12: Application integration.
-- December 13-14: Testing and corrections.
-- December 15-17: Defense preparation.
-- December 18: Final submission.
+## How to Use
+
+1. Select Product Name or Barcode.
+2. Enter a food product name or barcode.
+3. Click Analyze Product.
+4. Select the matching product if multiple results appear.
+5. Review nutritional information and ingredients.
+6. Check reported allergens.
+7. Generate AI explanations and suggestions.
+8. Save the product to the food log if desired.
+9. Open Food Log to view saved products.
+
+## Python Concepts Applied
+
+### Object-Oriented Programming
+
+The application uses classes to organize its
+functionality:
+
+- FoodProduct
+- OpenFoodFactsClient
+- NutritionAnalyzer
+- MealSuggestionGenerator
+- FoodLog
+
+### File Handling
+
+JSON files are used to store and retrieve previously
+analyzed food products.
+
+### Exception Handling
+
+Try-except blocks handle API failures, invalid inputs,
+missing information, and file-related errors.
+
+### Regular Expressions
+
+Regular expressions validate barcode formats.
+Supported lengths are 8, 12, 13, and 14 digits.
+
+### Functions and Data Structures
+
+Functions, dictionaries, lists, loops, and conditional
+statements are used throughout the application.
+
+## Testing
+
+The development team reported successful completion
+of 18 end-to-end application checks, covering product
+searches, nutritional analysis, AI recommendations,
+input validation, and persistent food storage.
+
+## Limitations
+
+- Internet access is required for live API requests.
+- Product information depends on Open Food Facts.
+- Some products may have incomplete nutritional data.
+- Gemini responses depend on model availability and quota.
+- AI recommendations may contain inaccuracies.
+- Nutritional classifications are educational.
+- Calorie thresholds are illustrative project rules.
+- Reported allergens may be incomplete.
+- Barcode validation checks format, not checksum validity.
+- Food logs are stored locally in JSON format.
+
+## Disclaimer
+
+NutriLens is an educational application and is not
+a substitute for professional nutritional or medical
+advice. Users should always check physical food labels,
+especially when managing food allergies.
+
+## Acknowledgements
+
+- Open Food Facts
+- Google Gemini
+- Streamlit
+- Python
+
+Developed as a Python group project.
