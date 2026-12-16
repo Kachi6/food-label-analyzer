@@ -5,3 +5,4 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 food_log.json
+NutriLens-verification/
